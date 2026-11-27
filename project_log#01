@@ -18,6 +18,5 @@ Documented suggestion: Increase the serial baud rate.
 ValueError: invalid literal for int() with base 10: ''
 
 **date-27/11/2026**
-We need to compare the baud rate configured in your ESP32 firmware with the baud rate used by Python. Both must match.
-
-Your Python scripts currently use 921600, but we haven't verified the firmware setting yet.
+I need to compare the baud rate configured in  ESP32 firmware with the baud rate used by Python. Both must match.
+The Python scripts currently use 921600, but i haven't verified the firmware setting yet.
