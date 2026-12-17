@@ -10,3 +10,23 @@
 | **iq_raw Verification** | 128 integers in 100% of rows | `np.hypot(real, imag)` matches saved amplitudes within 0.005 (rounding only) |
 | **Active Subcarriers** | 51 of 64 (SC 2–26, 38–63) | Raw active mean 23.13, median 24.08, std 5.43; SC 0–1 & SC 27–37 still require filtering |
 | **AGC Gain Drops** | 71 packets (1.81%) | Sudden uniform drops (median ratio 0.636); cleanly removed by L2 normalization |
+
+## Date: 17 Dec
+
+### Machine Learning & Validation
+* Studied ML fundamentals and performed cross-validation for model validation.
+* Generated confusion matrices using:
+  * Linear Regression
+  * SVM (Support Vector Machine)
+  * Random Forest
+
+### Data Collection & Testing
+* **Fan Testing:** Completed.
+* **CSV Data:** Recorded for three sessions covering the following states:
+  * Person walking
+  * Standing
+  * Sitting
+  * Empty
+
+### Observations
+* Noticed sudden spikes and randomness in model predictions.
