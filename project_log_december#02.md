@@ -22,6 +22,14 @@
 
 ### Data Collection & Testing
 * **Fan Testing:** Completed.
+
+*   amp_motion_mean  phase_motion_mean  rssi_std
+label                                                
+fan_off           0.0026             0.0187    2.1737
+fan_on            0.0030             0.0182    3.7259
+
+
+
 * **CSV Data:** Recorded for three sessions covering the following states:
   * Person walking
   * Standing
