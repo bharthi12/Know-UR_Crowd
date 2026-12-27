@@ -1,0 +1,19 @@
+# Ignore all CSV files anywhere in the project
+*.csv
+
+# Ignore raw data, test, and backup directories
+data/
+data_old/
+data_v2/
+fan_test/
+backups/
+esp-csi/
+
+# Ignore Python virtual environment and cache files
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Optional: ignore compiled model binary (remove this line if you want to share csi_model.joblib)
+*.joblib
