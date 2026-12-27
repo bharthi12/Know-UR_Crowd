@@ -115,7 +115,7 @@ In the initial pipeline, models trained on all 182 columns memorized **static ro
 
 Dropping those **157 static/per-subcarrier columns** and regularizing Random Forest (`max_depth=5`) improved all three classifiers—yet, as shown below, the 25-feature models still misclassified over half of `empty` windows (`139/187` for LogReg, `121/187` for SVM, and `103/187` for Random Forest) due to residual static shape (`amp_spatial_std_mean`) and weak RSSI/phase columns:
 
-![25-Feature Model Confusion Matrices](results/confusion_matrix.png)
+![25-Feature Model Confusion Matrices](confusion_matrix.png)
 
 #### 2. From 25 Features → 2 Physics-Backed Features (`amp_corr_eig_1` + `amp_motion_mean`)
 Distilling the input down to the two cleanest drift-invariant amplitude features eliminated session overfitting completely:
@@ -124,7 +124,7 @@ Distilling the input down to the two cleanest drift-invariant amplitude features
 
 On this compact 2D space, **Logistic Regression (`0.792` F1) outperformed Random Forest (`0.743` F1)** because a single diagonal linear boundary generalizes more cleanly across slight session shifts than axis-aligned tree thresholds.
 
-![2D CSI Feature Space and Logistic Regression Decision Boundary](results/decision_boundary_2d.png)
+![2D CSI Feature Space and Logistic Regression Decision Boundary](decision_boundary_2d.png)
 
 **What the 2D Decision Boundary Plot Reveals:**
 * **Tight Empty-Room Cluster (Bottom-Left):** All `empty` windows across `s1`, `s2`, and `s3` stay tightly localized in the shaded green region (`amp_corr_eig_1 ≈ 6–16`, `amp_motion_mean ≈ 0.0025–0.0035`).
