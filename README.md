@@ -144,3 +144,18 @@ True:empty              16         171
 2 feats + 5s smoothing (k=9)     | Macro F1: 0.859 | Acc: 0.861 | s1=0.870, s2=1.000, s3=0.729
 3 feats (+phase_corr_eig_1, 1s)  | Macro F1: 0.766 | Acc: 0.767 | s1=0.728, s2=0.925, s3=0.700
 3 feats (+phase_corr_eig_1, 3s)  | Macro F1: 0.819 | Acc: 0.820 | s1=0.820, s2=0.925, s3=0.729
+
+Known Limitations & Roadmap
+Stationary Seated Presence: During prolonged motionless intervals (>5 s in s3), amplitude variance approaches the empty-room floor, accounting for the majority of remaining false negatives.
+
+Offline vs. Live Smoothing: Offline evaluation uses centered rolling windows (center=True); real-time deployment (live_predict.py) will use causal trailing windows (center=False) over COM9.
+
+```
+## Known Limitations & Roadmap
+
+### 1. Stationary Seated Presence
+During prolonged motionless intervals (>5 s in S3), amplitude variance approaches the empty-room floor. This accounts for the majority of the remaining false negatives.
+
+### 2. Offline vs. Live Smoothing
+- **Offline evaluation:** Uses centered rolling windows (`center=True`).
+- **Real-time deployment:** `live_predict.py` will use causal trailing windows (`center=False`) over COM9.
