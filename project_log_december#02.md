@@ -52,3 +52,13 @@ fan_on            0.0030             0.0182    3.7259
 | 2 feats + 3s smoothing (k=5) | 0.830 | 83.1% | 0.825 | 0.949 | 0.739 | Cuts empty false alarms by 36.0% (25 → 16) |
 | 2 feats + 5s smoothing (k=9) | 0.859 | 86.1% | 0.870 | 1.000 | 0.729 | Clears >85% target; s2 reaches 100% |
 | 3 feats (+`phase_corr_eig_1`), 1s / 3s | 0.766 / 0.819 | 76.7% / 82.0% | 0.728 / 0.820 | 0.925 / 0.925 | 0.700 / 0.729 | Linearly sanitized ESP32 phase slightly degrades generalization |
+### Date: 30/12/26
+
+**Task:** Built `live_predict.py`
+
+**Observations:**
+* Predictions are shown as empty when a person is standing outside the Fresnel zone.
+* True positives occur only when a person is present inside the zone range (i.e., an empty room and a person in a room outside the zone produce the same outcome).
+
+**Output:**
+![Live Predict Output](./live_predict.png)
